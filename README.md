@@ -117,3 +117,7 @@ Extraction tests use trimmed copies of real SEC responses. API tests run the who
 - **Indicators are simple fixed rules**, not credit ratings or investment advice.
 
 Figures come from SEC EDGAR. FinScope is not affiliated with SEC. The Public Sans typeface is included under the SIL Open Font License.
+
+## License
+
+[MIT](LICENSE)
