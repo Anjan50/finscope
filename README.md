@@ -2,6 +2,26 @@
 
 Company financials from SEC filings, with a source for every figure. A Java and Spring Boot backend fetches filings from SEC EDGAR, stores ten years of annual figures, calculates ratios, watches companies for new filings, and serves a REST API and dashboard. An optional assistant, built on the Claude API, answers questions about the figures and links to the filings it used.
 
+## Demo
+
+[![Watch the demo: Nvidia's revenue in FinScope, with a pop-up showing the filing it came from](docs/demo.jpg)](docs/demo.mp4)
+
+[Watch the captioned demo](docs/demo.mp4) (2 minutes 30 seconds, no sound). It uses live SEC data. No Claude API key was connected, so it shows the assistant's suggested questions but not an answer.
+
+## What it does
+
+- **Find a company** by name or ticker.
+- **See a year at a glance:** revenue, net income, assets, liabilities and margins, with the change from the year before.
+- **Trace any number** to its source: the exact value, the form, the filing date and a link to the filing on SEC.gov.
+- **Follow ten years of history** in a chart and a full table, with profit margins, returns, debt ratios and growth calculated in Java.
+- **Get a quick reading** of profitability, growth and liabilities from simple fixed rules, with large changes flagged.
+- **Open recent filings,** described in plain words.
+- **Watch companies.** FinScope checks for new filings every 15 minutes and lists them under Alerts, along with large changes.
+- **Compare two to four companies** on one chart and in one table.
+- **Export to CSV** for any company or comparison.
+- **Ask questions in plain words.** The optional assistant looks up the same figures and links its answers to filings. **Explain** buttons ask about a company, a comparison or an alert.
+- **Use the REST API** from other programs, with interactive documentation.
+
 ## Run it
 
 You need Java 21 or newer. Nothing else: the Maven wrapper and an embedded database are included.
