@@ -1,0 +1,50 @@
+spring:
+  application.name: finscope
+  # Settings and keys can live in a .env file next to the project. Real environment variables win.
+  config.import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:h2:file:./data/finscope;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.batch_size: 50
+  mvc.problemdetails.enabled: true
+server:
+  # FinScope has no login, so it only accepts connections from this machine by default.
+  address: ${BIND_ADDRESS:127.0.0.1}
+  port: ${PORT:8090}
+  compression:
+    enabled: true
+    mime-types: application/json,text/css,text/javascript,text/html
+management.endpoints.web.exposure.include: health,info
+springdoc.swagger-ui.path: /swagger-ui.html
+finscope:
+  sec:
+    data-url: https://data.sec.gov
+    files-url: https://www.sec.gov
+    # SEC asks automated clients to name a contact. Without one, www.sec.gov refuses the
+    # full ticker list and FinScope searches its built-in company list instead.
+    contact: ${SEC_CONTACT:}
+    # SEC allows 10 requests a second; this stays under it.
+    min-interval: 150ms
+    timeout: 30s
+    max-attempts: 3
+    retry-backoff: 1s
+  cache-ttl: 24h
+  monitor:
+    enabled: ${MONITOR_ENABLED:true}
+    interval: ${MONITOR_INTERVAL:PT15M}
+  ai:
+    # Without a key everything but the assistant still works.
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${AI_MODEL:claude-opus-5-6}
+    url: https://api.anthropic.com
+---
+spring:
+  config.activate.on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/finscope}
+    username: ${DB_USER:finscope}
+    password: ${DB_PASSWORD}
