@@ -6,7 +6,7 @@ Company financials from SEC filings, with a source for every figure. A Java and 
 
 https://github.com/user-attachments/assets/69d0f4db-b001-4ed7-9ced-0a791e181ac9
 
-The demo runs for 2 minutes 35 seconds, with captions and a voice-over. If it does not play, [download it](https://github.com/Anjan50/finscope/raw/main/docs/demo.mp4). It uses live SEC data. No Claude API key was connected, so it shows the assistant's suggested questions but not an answer.
+The demo runs for 2 minutes 35 seconds, with captions and a voice-over. You can also [watch it on YouTube](https://youtu.be/XhhiXlrydXQ) or [download it](https://github.com/Anjan50/finscope/raw/main/docs/demo.mp4). It uses live SEC data. No Claude API key was connected, so it shows the assistant's suggested questions but not an answer.
 
 ## What it does
 
